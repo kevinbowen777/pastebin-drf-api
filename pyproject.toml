@@ -1,20 +1,20 @@
 [project]
 name = "pastebin-drf-api"
-version = "0.3.9"
+version = "0.3.10"
 description = "A simple pastebin code highlighting Web API"
 requires-python = ">=3.12.0"
 dependencies = [
-    "Django (==6.1.3)",
+    "Django (==6.1.4)",
     "djangorestframework (==3.18.3)",
-    "django-allauth (==65.21.1)",
-    "environs[django] (==15.2.0)",
+    "django-allauth (==65.23.2)",
+    "environs[django] (==15.3.0)",
     "django-extensions (==4.1.0)",
     "whitenoise (==6.12.0)",
-    "psycopg[binary] (==3.3.8)",
+    "psycopg[binary] (==3.3.10)",
     "Pillow (==13.0.0)",
-    "gunicorn (==26.2.0)",
+    "gunicorn (==27.0.1)",
     "Pygments (==2.21.0)",
-    "dj-database-url (==3.1.2)",
+    "dj-database-url (==3.2.0)",
     "dj-email-url (==1.0.6)",
     "django-cache-url (==3.4.6)",
     "crispy-bootstrap4 (==2026.2)",
@@ -44,6 +44,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Internet :: WWW/HTTP",
 ]
 
@@ -51,39 +52,39 @@ classifiers = [
 Homepage = "https://github.com/kevinbowen777/pastebin-drf-api.git"
 Changelog = "https://github.com/kevinbowen777/pastebin-drf-api/CHANGELOG.rst"
 Repository = "https://github.com/kevinbowen777/pastebin-drf-api.git"
-Documentation = "file:///docs/html/index.html"
+Documentation = "https://github.com/kevinbowen777/pastebin-drf-api/docs/html/index.rst"
 
 [tool.poetry]
 package-mode = false
 
 [tool.poetry.dependencies]
-python = ">=3.12.0, <3.15.0"
+python = ">=3.12.0, <3.16.0"
 
 [tool.poetry.group.dev.dependencies]
-django-debug-toolbar = ">=8.0, <9.0"
-pre-commit = ">=4.0, <5.0"
+coverage = { version = ">=7.0.0, <8.0.0", extras = ["toml"] }
+djlint = ">=1.50.0, <1.60.0"
 ruff = ">=0.8, <1.0"
+django-debug-toolbar = "9.0.0"
+pre-commit = "4.7.0"
 nox = "2026.10.20"
-pytest = ">=9.0, <10.0"
-pytest-cov = ">=7.0.0, <8.0"
-pytest-django = ">=4.5.2, <5.0.0"
+pytest = "9.2.0"
+pytest-cov = "7.1.0"
+pytest-django = "4.14.0"
 pytest-sugar = "1.1.1"
 django-pytest = "0.2.0"
-coverage = { version = ">=7.0.0, <8.0.0", extras = ["toml"] }
-django-coverage-plugin = ">=3.2.0, <3.3.0"
+django-coverage-plugin = "3.2.2"
 sphinx = "9.1.1"
-djlint = ">=1.40.0, <1.50.0"
-sphinx-lint = "1.0.2"
+sphinx-lint = "1.1.0"
 factory-boy = "3.3.3"
-werkzeug = ">=3.1, <4.0"
-pyopenssl = ">=26.0, <27.0"
+werkzeug = "3.1.9"
+pyopenssl = "26.5.1"
 furo = "2025.12.19"
-django-types = ">=0.24.0, <0.25.0"
-djangorestframework-types = ">=0.9.0, <0.10.0"
-httpie = "^3.1.0"
-pip-audit = "^2.9.0"
+django-types = "0.25.0"
+djangorestframework-types = "0.9.0"
+httpie = "3.2.4"
+pip-audit = "2.10.1"
 towncrier = "26.9.0"
-myst-parser = "5.1.0"
+myst-parser = "5.2.0"
 
 [tool.poetry.requires-plugins]
 poetry-plugin-export = ">=1.10.1"
@@ -147,7 +148,7 @@ ignore = ["docs/source"]
 defineConstant = { DEBUG = true }
 stubPath = ""
 # The following may need to be modified when collaborating with others
-venv = "pastebin-drf-api-H4LsZ2l5-py3.14"
+venv = "pastebin-drf-api-H4LsZ2l5-py3.15"
 venvPath = "../../../venvs"
 # More portable venv config
 # venvPath = "."
@@ -169,11 +170,11 @@ reportUnnecessaryCast = "warning"
 reportUnnecessaryComparison = "error"
 reportUnnecessaryTypeIgnoreComment = "warning"
 
-pythonVersion = "3.14"
+pythonVersion = "3.15"
 pythonPlatform = "Linux"
 
 executionEnvironments = [
-  { root = ".", pythonVersion = "3.14", extraPaths = [ "accounts", "config", "pages", "snippets"] },
+  { root = ".", pythonVersion = "3.15", extraPaths = [ "accounts", "config", "pages", "snippets"] },
 ]
 
 [tool.pytest.ini_options]
@@ -200,8 +201,8 @@ unsafe-fixes = false
 line-length = 88
 indent-width = 4
 
-# Assume Python 3.14.x
-target-version = "py314"
+# Assume Python 3.15.x
+target-version = "py315"
 
 # Exclude a variety of commonly ignored directories.
 exclude = [
@@ -246,11 +247,15 @@ unfixable = []
 dummy-variable-rgx = "^(_+|(_+[\\p{XID_Continue}]*[\\p{XID_Continue}--_]+?))$"
 
 [tool.ruff.lint.per-file-ignores]
-"**/migrations/*.py" = ["E501", "RUF012"]
-"**/settings.py" = ["E501", "F403", "F405"]
-"**/tests.py" = ["S101"]
-"**/test*.py" = ["S101"]
-"docs/source/conf.py" = ["A001"]
+"**/migrations/*.py" = ["line-too-long", "mutable-class-default"]
+"**/settings.py" = [
+    "line-too-long",
+    "star-import",
+    "possibly-undefined-name-with-star-import"
+]
+"**/tests.py" = ["assert"]
+"**/test*.py" = ["assert"]
+"docs/source/conf.py" = ["builtin-variable-shadowing"]
 
 [tool.ruff.lint.mccabe]
 # Unlike Flake8, default to a complexity level of 10.

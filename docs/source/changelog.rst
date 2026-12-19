@@ -27,6 +27,22 @@ with advance notice in the **Deprecations** section of releases.
 
 .. towncrier release notes start
 
+pastebin-drf-api 0.3.10 (2026-12-19)
+====================================
+
+New features
+------------
+
+-  (`#617 <https://github.com/kevinbowen777/pastebin-drf-api/617>`_): Upgrade Django to 6.1.4
+
+-  (`#617 <https://github.com/kevinbowen777/pastebin-drf-api/617>`_): Add support for Python 3.15
+
+
+Security updated
+----------------
+
+-  (`#614 <https://github.com/kevinbowen777/pastebin-drf-api/614>`_): Rewrite GitHub actions with zizmor remediation
+
 pastebin-drf-api 0.3.9 (2026-11-07)
 ===================================
 
